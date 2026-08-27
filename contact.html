@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>تماس با ما و سوالات متداول - سامی و تک</title>
+  <meta name="description" content="ارتباط مستقیم با تیم سامی و تک، پاسخ به سوالات متداول و راه‌های ثبت سفارش و پشتیبانی تلگرام." />
+  
+  <!-- Google Fonts: Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1d1d1f",
+            "primary-container": "#0071e3",
+            "on-primary": "#ffffff",
+            "secondary": "#0071e3",
+            "secondary-container": "#e8f2ff",
+            "background": "#fbfbfd",
+            "surface": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f5f5f7",
+            "surface-container": "#fbfbfd",
+            "surface-container-high": "#ebebed",
+            "surface-container-highest": "#e1e1e3",
+            "on-surface": "#1d1d1f",
+            "on-surface-variant": "#6e6e73",
+            "outline-variant": "#e5e5ea"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "1.5rem",
+            "xl": "2rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "container-padding": "24px",
+            "section-gap-md": "80px",
+            "section-gap-lg": "120px",
+            "unit": "8px",
+            "gutter": "16px"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          },
+          fontSize: {
+            "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "display-lg": ["56px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "800" }],
+            "body-lg": ["19px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-md": ["17px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+  
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="bg-background text-on-surface m-0 p-0 overflow-x-hidden selection:bg-blue-100 selection:text-blue-900 min-h-screen flex flex-col">
+
+  <!-- TopNavBar (Shared Component) -->
+  <header id="main-header" class="nav-glass fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-container-padding py-4 flex flex-row-reverse justify-between items-center">
+      
+      <!-- Right: Brand Logo -->
+      <a href="index.html" class="font-extrabold text-headline-lg md:text-[28px] text-primary hover:opacity-85 transition-opacity select-none tracking-tight">
+        سامی و تک
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="hidden md:flex flex-row-reverse gap-8 items-center justify-center grow">
+        <a href="index.html" class="text-on-surface-variant hover:text-primary text-label-md hover:scale-105 transition-all duration-200">
+          خانه
+        </a>
+        <a href="products.html" class="text-on-surface-variant hover:text-primary text-label-md hover:scale-105 transition-all duration-200">
+          محصولات
+        </a>
+        <a href="about.html" class="text-on-surface-variant hover:text-primary text-label-md hover:scale-105 transition-all duration-200">
+          درباره ما
+        </a>
+        <a href="contact.html" class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md hover:scale-105 transition-all duration-200">
+          تماس با ما
+        </a>
+      </nav>
+
+      <!-- Left: Telegram Action & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://t.me/samiotechstorebot" target="_blank" rel="noopener noreferrer" 
+           title="پشتیبانی و سفارش در تلگرام" 
+           class="p-2.5 rounded-full text-primary hover:bg-surface-container-high transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">send</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="منوی سایت" 
+                class="md:hidden p-2 rounded-lg text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden flex-col gap-3 px-6 py-4 bg-white/95 backdrop-blur-xl border-b border-outline-variant">
+      <a href="index.html" class="text-on-surface-variant hover:text-primary py-2 pr-3">خانه</a>
+      <a href="products.html" class="text-on-surface-variant hover:text-primary py-2 pr-3">محصولات</a>
+      <a href="about.html" class="text-on-surface-variant hover:text-primary py-2 pr-3">درباره ما</a>
+      <a href="contact.html" class="text-primary font-bold py-2 border-r-2 border-primary pr-3">تماس با ما</a>
+      <a href="https://t.me/samiotechstorebot" target="_blank" class="flex items-center gap-2 text-secondary py-2 pr-3 font-medium">
+        <span class="material-symbols-outlined text-sm">send</span>
+        <span>سفارش و ارتباط با تلگرام</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Contact Main Content -->
+  <main class="w-full grow max-w-7xl mx-auto px-container-padding pt-32 pb-24 flex flex-col">
+    
+    <!-- Header -->
+    <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+      <h1 class="text-headline-xl md:text-display-lg font-black apple-gradient-text mb-4 tracking-tight">
+        تماس و ارتباط با ما
+      </h1>
+      <p class="text-body-md md:text-body-lg text-on-surface-variant">
+        سوالی دارید یا نیاز به راهنمایی قبل از خرید دارید؟ ما در سریع‌ترین زمان ممکن پاسخگوی شما هستیم.
+      </p>
+    </div>
+
+    <!-- 2 Column Layout: FAQ on Right (RTL) & Contact info on Left -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      
+      <!-- Right Side (7 Cols in RTL): FAQ Accordion -->
+      <div class="lg:col-span-7 flex flex-col gap-6 reveal">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-surface-container-highest flex items-center justify-center text-primary">
+            <span class="material-symbols-outlined text-xl">help</span>
+          </div>
+          <h2 class="text-headline-lg text-[24px] font-bold text-primary">سوالات متداول کاربران</h2>
+        </div>
+
+        <div class="flex flex-col gap-4">
+          
+          <!-- FAQ 1 -->
+          <div class="faq-item bg-white rounded-2xl border border-outline-variant overflow-hidden shadow-sm transition-all duration-300">
+            <button class="faq-button w-full px-6 py-5 flex justify-between items-center text-right font-bold text-primary hover:bg-surface-container-low transition-colors">
+              <span class="text-base md:text-lg">چگونه می‌توانم از سامی و تک سفارش ثبت کنم؟</span>
+              <span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 pt-1 text-sm md:text-base text-on-surface-variant leading-relaxed border-t border-outline-variant/60">
+              ثبت سفارش بسیار ساده است! کافیست در صفحه محصولات روی دکمه «سفارش در تلگرام» کلیک کنید یا مستقیماً به ربات تلگرام ما به آدرس <span class="font-bold text-secondary dir-ltr inline-block">@samiotechstorebot</span> پیام دهید. همکاران ما در چند دقیقه سفارش شما را ثبت و هماهنگ می‌کنند.
+            </div>
+          </div>
+
+          <!-- FAQ 2 -->
+          <div class="faq-item bg-white rounded-2xl border border-outline-variant overflow-hidden shadow-sm transition-all duration-300">
+            <button class="faq-button w-full px-6 py-5 flex justify-between items-center text-right font-bold text-primary hover:bg-surface-container-low transition-colors">
+              <span class="text-base md:text-lg">مدت زمان ارسال سفارشات چقدر است؟</span>
+              <span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 pt-1 text-sm md:text-base text-on-surface-variant leading-relaxed border-t border-outline-variant/60">
+              سفارش‌های تهران با پیک اختصاصی در کمتر از ۲۴ ساعت تحویل داده می‌شوند. برای سایر شهرها و استان‌ها، بسته‌ها همان روز تحویل پست پیشتاز یا تیپاکس شده و ظرف ۲ الی ۳ روز کاری به دستتان می‌رسد.
+            </div>
+          </div>
+
+          <!-- FAQ 3 -->
+          <div class="faq-item bg-white rounded-2xl border border-outline-variant overflow-hidden shadow-sm transition-all duration-300">
+            <button class="faq-button w-full px-6 py-5 flex justify-between items-center text-right font-bold text-primary hover:bg-surface-container-low transition-colors">
+              <span class="text-base md:text-lg">آیا محصولات شامل مهلت تست و ضمانت هستند؟</span>
+              <span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 pt-1 text-sm md:text-base text-on-surface-variant leading-relaxed border-t border-outline-variant/60">
+              بله، تمامی محصولات عرضه شده دارای ضمانت ۱۰۰٪ اصالت و ۷ روز مهلت تست فنی و تعویض در صورت بروز هرگونه ایراد فنی هستند.
+            </div>
+          </div>
+
+          <!-- FAQ 4 -->
+          <div class="faq-item bg-white rounded-2xl border border-outline-variant overflow-hidden shadow-sm transition-all duration-300">
+            <button class="faq-button w-full px-6 py-5 flex justify-between items-center text-right font-bold text-primary hover:bg-surface-container-low transition-colors">
+              <span class="text-base md:text-lg">نحوه پرداخت و تسویه هزینه به چه صورت است؟</span>
+              <span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 pt-1 text-sm md:text-base text-on-surface-variant leading-relaxed border-t border-outline-variant/60">
+              پرداخت از طریق کارت به کارت مستقیم، واریز شبا و همچنین درگاه‌های معتبر پرداخت آنلاین انجام می‌شود. جزییات پس از تایید موجودی در تلگرام برای شما ارسال خواهد شد.
+            </div>
+          </div>
+
+          <!-- FAQ 5 -->
+          <div class="faq-item bg-white rounded-2xl border border-outline-variant overflow-hidden shadow-sm transition-all duration-300">
+            <button class="faq-button w-full px-6 py-5 flex justify-between items-center text-right font-bold text-primary hover:bg-surface-container-low transition-colors">
+              <span class="text-base md:text-lg">چگونه می‌توانم وضعیت مرسوله را پیگیری کنم؟</span>
+              <span class="faq-icon material-symbols-outlined text-secondary transition-transform duration-300">expand_more</span>
+            </button>
+            <div class="faq-content hidden px-6 pb-5 pt-1 text-sm md:text-base text-on-surface-variant leading-relaxed border-t border-outline-variant/60">
+              پس از ارسال کالا، کد رهگیری ۲۴ رقمی پست یا بارنامه تیپاکس در همان صفحه گفتگوی تلگرام برای شما ارسال می‌گردد و هر لحظه می‌توانید وضعیت آن را بررسی نمایید.
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Left Side (5 Cols in RTL): Direct Contact & Telegram Card -->
+      <div class="lg:col-span-5 flex flex-col gap-6 reveal">
+        
+        <!-- Telegram Channel & Bot Card -->
+        <div class="bg-primary text-on-primary p-7 rounded-3xl shadow-lg flex flex-col gap-5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center">
+              <span class="material-symbols-outlined text-2xl text-white">send</span>
+            </div>
+            <div>
+              <h3 class="font-bold text-lg text-white">پشتیبانی تلگرام سامی و تک</h3>
+              <p class="text-white/70 text-xs mt-0.5">پاسخگویی سریع کمتر از ۱۵ دقیقه</p>
+            </div>
+          </div>
+          <p class="text-white/80 text-sm leading-relaxed">
+            برای استعلام موجودی لحظه‌ای، دریافت تخفیف‌های ویژه یا مشاوره خرید، مستقیم در تلگرام پیام دهید:
+          </p>
+          <a href="https://t.me/samiotechstorebot" target="_blank" class="w-full bg-secondary text-white py-3.5 rounded-full font-medium text-sm hover:bg-secondary/90 flex items-center justify-center gap-2 transition-all shadow-md">
+            <span>گفتگو با ربات و ادمین</span>
+            <span class="material-symbols-outlined text-[18px]">open_in_new</span>
+          </a>
+        </div>
+
+        <!-- Quick Message Form -->
+        <div class="bg-white p-7 rounded-3xl border border-outline-variant shadow-sm flex flex-col gap-4">
+          <h3 class="font-bold text-lg text-primary">ارسال پیام مستقیم</h3>
+          <p class="text-xs text-on-surface-variant mb-1">می‌توانید پیام خود را ثبت کنید تا از طریق تلگرام با شما تماس بگیریم:</p>
+          
+          <form id="contact-form" class="flex flex-col gap-3.5">
+            <div>
+              <label class="block text-xs font-medium text-on-surface mb-1">نام و نام خانوادگی:</label>
+              <input type="text" name="name" required placeholder="مثال: علی رضایی" class="w-full bg-surface border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-secondary transition-colors" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-on-surface mb-1">شماره تماس یا آیدی تلگرام:</label>
+              <input type="text" name="phone" required placeholder="۰۹۱۲۳۴۵۶۷۸۹ یا @username" class="w-full bg-surface border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-secondary transition-colors" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-medium text-on-surface mb-1">پیام شما:</label>
+              <textarea name="message" required rows="3" placeholder="متن پیام یا سوال مورد نظر شما..." class="w-full bg-surface border border-outline-variant rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:border-secondary transition-colors"></textarea>
+            </div>
+
+            <button type="submit" class="w-full bg-primary text-white py-3 rounded-full font-medium text-sm hover:bg-primary/90 transition-all shadow-sm flex items-center justify-center gap-2 mt-1">
+              <span class="material-symbols-outlined text-[18px]">send</span>
+              <span>ثبت و ارسال پیام</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Working Hours info -->
+        <div class="bg-surface-container-low p-5 rounded-2xl border border-outline-variant flex items-center gap-4">
+          <span class="material-symbols-outlined text-2xl text-on-surface-variant">schedule</span>
+          <div class="text-xs text-on-surface-variant leading-relaxed">
+            <span class="font-bold text-primary block text-sm">ساعات پاسخگویی:</span>
+            شنبه تا پنج‌شنبه از ساعت ۹:۰۰ الی ۲۲:۰۰
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- Footer (Shared Component) -->
+  <footer class="bg-[#f5f5f7] w-full px-container-padding py-section-gap-md border-t border-outline-variant/60 flex flex-col items-center gap-4 text-center mt-auto">
+    <div class="text-[24px] font-extrabold text-primary mb-2">
+      سامی و تک
+    </div>
+    <nav class="flex flex-wrap justify-center gap-6 mb-4 max-w-2xl">
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="index.html">خانه</a>
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="products.html">محصولات</a>
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="about.html">درباره ما</a>
+      <a class="text-primary font-bold text-label-sm hover:text-secondary transition-colors" href="contact.html">تماس با ما</a>
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="https://t.me/samiotechstorebot" target="_blank">پشتیبانی تلگرام</a>
+    </nav>
+    <div class="text-on-surface-variant/80 text-sm">
+      © سامی و تک. تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>

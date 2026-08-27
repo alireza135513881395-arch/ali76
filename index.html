@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>سامی و تک - تکنولوژی، ساده‌تر از همیشه</title>
+  <meta name="description" content="فروشگاه مینیمال سامی و تک - منتخبی از گجت‌ها و لوازم جانبی دیجیتال با بالاترین کیفیت و طراحی مینیمال." />
+  
+  <!-- Google Fonts: Vazirmatn & Material Symbols -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1d1d1f",
+            "primary-container": "#0071e3",
+            "on-primary": "#ffffff",
+            "secondary": "#0071e3",
+            "secondary-container": "#e8f2ff",
+            "background": "#fbfbfd",
+            "surface": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#f5f5f7",
+            "surface-container": "#fbfbfd",
+            "surface-container-high": "#ebebed",
+            "surface-container-highest": "#e1e1e3",
+            "on-surface": "#1d1d1f",
+            "on-surface-variant": "#6e6e73",
+            "outline-variant": "#e5e5ea"
+          },
+          borderRadius: {
+            "DEFAULT": "1rem",
+            "lg": "1.5rem",
+            "xl": "2rem",
+            "full": "9999px"
+          },
+          spacing: {
+            "container-padding": "24px",
+            "section-gap-md": "80px",
+            "section-gap-lg": "120px",
+            "unit": "8px",
+            "gutter": "16px"
+          },
+          fontFamily: {
+            sans: ["Vazirmatn", "sans-serif"]
+          },
+          fontSize: {
+            "headline-lg": ["32px", { "lineHeight": "1.3", "fontWeight": "700" }],
+            "headline-xl": ["40px", { "lineHeight": "1.2", "fontWeight": "700" }],
+            "display-lg": ["56px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "800" }],
+            "display-lg-mobile": ["36px", { "lineHeight": "1.2", "fontWeight": "800" }],
+            "body-lg": ["19px", { "lineHeight": "1.6", "fontWeight": "400" }],
+            "body-md": ["17px", { "lineHeight": "1.5", "fontWeight": "400" }],
+            "label-md": ["14px", { "lineHeight": "1.2", "fontWeight": "500" }],
+            "label-sm": ["12px", { "lineHeight": "1.2", "fontWeight": "500" }]
+          }
+        }
+      }
+    };
+  </script>
+  
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="bg-background text-on-surface m-0 p-0 overflow-x-hidden selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- TopNavBar (Shared Component) -->
+  <header id="main-header" class="nav-glass fixed top-0 w-full z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-container-padding py-4 flex flex-row-reverse justify-between items-center">
+      
+      <!-- Right: Brand Logo -->
+      <a href="index.html" class="font-extrabold text-headline-lg md:text-[28px] text-primary hover:opacity-85 transition-opacity select-none tracking-tight">
+        سامی و تک
+      </a>
+
+      <!-- Center: Desktop Navigation Links -->
+      <nav class="hidden md:flex flex-row-reverse gap-8 items-center justify-center grow">
+        <a href="index.html" class="text-primary font-bold border-b-2 border-primary pb-1 text-label-md hover:scale-105 transition-all duration-200">
+          خانه
+        </a>
+        <a href="products.html" class="text-on-surface-variant hover:text-primary text-label-md hover:scale-105 transition-all duration-200">
+          محصولات
+        </a>
+        <a href="about.html" class="text-on-surface-variant hover:text-primary text-label-md hover:scale-105 transition-all duration-200">
+          درباره ما
+        </a>
+        <a href="contact.html" class="text-on-surface-variant hover:text-primary text-label-md hover:scale-105 transition-all duration-200">
+          تماس با ما
+        </a>
+      </nav>
+
+      <!-- Left: Telegram Action & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="https://t.me/samiotechstorebot" target="_blank" rel="noopener noreferrer" 
+           title="پشتیبانی و سفارش در تلگرام" 
+           class="p-2.5 rounded-full text-primary hover:bg-surface-container-high transition-all duration-300 hover:scale-110 active:scale-95 flex items-center justify-center">
+          <span class="material-symbols-outlined text-[22px]">send</span>
+        </a>
+        <button id="mobile-menu-btn" aria-label="منوی سایت" 
+                class="md:hidden p-2 rounded-lg text-primary hover:bg-surface-container-high transition-colors">
+          <span class="material-symbols-outlined text-2xl">menu</span>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Mobile Menu Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden flex-col gap-3 px-6 py-4 bg-white/95 backdrop-blur-xl border-b border-outline-variant">
+      <a href="index.html" class="text-primary font-bold py-2 border-r-2 border-primary pr-3">خانه</a>
+      <a href="products.html" class="text-on-surface-variant hover:text-primary py-2 pr-3">محصولات</a>
+      <a href="about.html" class="text-on-surface-variant hover:text-primary py-2 pr-3">درباره ما</a>
+      <a href="contact.html" class="text-on-surface-variant hover:text-primary py-2 pr-3">تماس با ما</a>
+      <a href="https://t.me/samiotechstorebot" target="_blank" class="flex items-center gap-2 text-secondary py-2 pr-3 font-medium">
+        <span class="material-symbols-outlined text-sm">send</span>
+        <span>سفارش و ارتباط با تلگرام</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Main Content Canvas -->
+  <main class="w-full flex flex-col pt-[72px]">
+
+    <!-- Hero Campaign 1: Headphones -->
+    <section class="w-full min-h-[750px] md:h-[900px] flex flex-col items-center justify-center relative overflow-hidden bg-[#f5f5f7] border-b border-outline-variant/60 reveal pt-12 md:pt-0">
+      <div class="z-10 text-center px-container-padding max-w-3xl flex flex-col items-center gap-5 mt-4 md:mt-0">
+        <h1 class="text-display-lg-mobile md:text-display-lg apple-gradient-text font-black leading-tight">
+          تکنولوژی، ساده‌تر از همیشه
+        </h1>
+        <p class="text-body-lg text-on-surface-variant max-w-xl mx-auto leading-relaxed">
+          منتخبی از گجت‌ها و لوازم جانبی برای تجربه بهتر دنیای دیجیتال. با کیفیت، زیبا و کارآمد.
+        </p>
+        <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
+          <a href="products.html" class="bg-primary text-white px-8 py-3.5 rounded-full font-medium text-label-md hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-sm">
+            خرید هدفون
+          </a>
+          <a href="about.html" class="flex items-center gap-1 text-secondary hover:underline font-medium text-label-md transition-colors">
+            <span>اطلاعات بیشتر</span>
+            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+          </a>
+        </div>
+      </div>
+      <div class="w-full max-w-5xl flex items-end justify-center mt-6 md:mt-8 px-4 z-0">
+        <img alt="هدفون روگوشی پیشرفته سامی و تک" 
+             class="w-full max-w-4xl h-auto object-contain hover:scale-[1.02] transition-transform duration-700 ease-out drop-shadow-2xl" 
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuD3Ud2aU-TRzu-490v8QlFWUE2SMwmd1Mszfg5xX1klUHLH9MP_USVpt_pGH7kVWMlRzKD02Vlj5JDLDmWP-Lrb5__KuPajEYOWu0p1Dy9n5l8p3vUYdllz_YVjV22DksmfKpQScdsURxby1pZihA-6eTPRGP0aRXvxiEaO32xwvrTbxECSwNfZYDafjzLtU6MAQ3q3nZYZ7xUG9iI7wUQTg7XDg-TqKThCRUPNjoGUfXxsOvwL8KtS" />
+      </div>
+    </section>
+
+    <!-- Campaign 2: Earbuds -->
+    <section class="w-full min-h-[680px] md:h-[800px] flex flex-col items-center justify-start relative overflow-hidden bg-white border-b border-outline-variant/60 reveal pt-20 md:pt-28">
+      <div class="z-10 text-center px-container-padding flex flex-col items-center gap-4 max-w-2xl mx-auto">
+        <h2 class="text-headline-xl md:text-[44px] font-bold text-primary tracking-tight">
+          صدایی که همراهت می‌ماند
+        </h2>
+        <p class="text-body-md md:text-body-lg text-on-surface-variant">
+          هندزفری‌های بی‌سیم با کیفیت صدای بی‌نظیر و طراحی فوق‌العاده ارگونومیک.
+        </p>
+        <div class="flex gap-4 mt-2">
+          <a href="products.html" class="bg-primary text-white px-7 py-3 rounded-full text-label-md font-medium hover:bg-primary/90 hover:scale-105 transition-all duration-300 shadow-sm">
+            خرید هندزفری
+          </a>
+        </div>
+      </div>
+      <div class="w-full flex items-center justify-center mt-8 px-4 z-0">
+        <img alt="هندزفری بی سیم NovaPods" 
+             class="w-[85%] max-w-3xl h-auto object-contain hover:scale-[1.02] transition-transform duration-700 ease-out drop-shadow-xl" 
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuBHM7g67e1j-nzoXwJb5IyAvpQYsyTodtM-CIKN0cnzdHGUQQQHOQCARZ_j_tSJYl1zGBDnatwzihXIImYuaKkUu9CEayDguHfG-w8SjNkc-ORw59WgApH0XVGfVaxkMaWiiolTmBvPnyudUSaaUttUEpUm0Lnn3GbmacaFMwkScB5sWo8X_sVYxpPmpS-GKiS-UG4w6EH4F4NVE88vZ2KbviDaeu5vr0ffhZG39H3PgsAaIjIqB9_S" />
+      </div>
+    </section>
+
+    <!-- Campaign 3: Chargers -->
+    <section class="w-full min-h-[680px] md:h-[800px] flex flex-col items-center justify-start relative overflow-hidden bg-[#f5f5f7] border-b border-outline-variant/60 reveal pt-20 md:pt-28">
+      <div class="z-10 text-center px-container-padding flex flex-col items-center gap-4 max-w-2xl mx-auto">
+        <h2 class="text-headline-xl md:text-[44px] font-bold text-primary tracking-tight">
+          قدرت، وقتی بهش نیاز داری
+        </h2>
+        <p class="text-body-md md:text-body-lg text-on-surface-variant">
+          شارژرهای سریع نیتروژن گالیوم و پاوربانک‌های هوشمند با توان بالا.
+        </p>
+        <div class="flex gap-4 mt-2">
+          <a href="products.html" class="flex items-center gap-1 text-secondary hover:underline font-medium text-label-md transition-colors">
+            <span>خرید شارژر</span>
+            <span class="material-symbols-outlined text-[18px]">chevron_left</span>
+          </a>
+        </div>
+      </div>
+      <div class="w-full flex items-center justify-center mt-8 px-4 z-0">
+        <img alt="شارژر سریع و پاوربانک هوشمند" 
+             class="w-[75%] max-w-2xl h-auto object-contain hover:scale-[1.02] transition-transform duration-700 ease-out drop-shadow-xl" 
+             src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9tV3SSTxW5HvQjmM2PYS4gOCDZ3dllkiUncDzQoo2jakCk19V8WaFqHrJxgVMi8xFJGgYjMvoVWl2OPHwU4OqVqP-gEf2chgGljiq1eDI-SXXDMdOl4JcNwzs9-xlDpjcd0bfQ4hEjvFtp28RbAnaav14yapjjha4yMJ00JsJmnrYCjRrpwD6L554cLLuyHMO4MgXmixfHOPmxn76nuH7iKrm95HNLlTmMBx3Z3QKzkFpn_7WzATA" />
+      </div>
+    </section>
+
+    <!-- Two Column Promo Grid -->
+    <section class="w-full max-w-7xl mx-auto px-container-padding py-section-gap-md reveal">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter md:gap-8">
+        
+        <!-- Promo 1: Smartwatch -->
+        <div class="bg-[#f5f5f7] h-[520px] rounded-3xl relative overflow-hidden flex flex-col items-center pt-10 px-6 border border-outline-variant/40 group shadow-sm hover:shadow-md transition-all duration-300">
+          <h3 class="text-headline-lg font-bold text-primary z-10">ساعت هوشمند</h3>
+          <p class="text-body-md text-on-surface-variant z-10 mt-1">همراه هوشمند سلامتی و تناسب اندام.</p>
+          <div class="absolute bottom-0 w-full h-[70%] flex justify-center items-end pb-4">
+            <img alt="ساعت هوشمند سامی و تک" 
+                 class="w-[82%] max-w-md h-auto object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuAg_wY6qY0tziI9f1j2cNUy96nz_zvp6Nork3_6_9t0-plB69glhf9UH8AyghdwwxiuStwPIxwdkf1RMM4rvAayyYY76LiIiQRHGmBopy3K1tNnUqgp45pUvdId8EgbS9pEN1eqmnm5KDb50BwC13bPD1ODoPFSmxelRDZkLE0kAaARTxZ96VjuLbp06uRpLUeJtsVYYFAghSU4aV9H3se1xFuYFg3UxHrKwDAY6GABKtNAD6J-yvzU" />
+          </div>
+        </div>
+
+        <!-- Promo 2: Mac Accessories -->
+        <div class="bg-[#f5f5f7] h-[520px] rounded-3xl relative overflow-hidden flex flex-col items-center pt-10 px-6 border border-outline-variant/40 group shadow-sm hover:shadow-md transition-all duration-300">
+          <h3 class="text-headline-lg font-bold text-primary z-10">لوازم جانبی مک</h3>
+          <p class="text-body-md text-on-surface-variant z-10 mt-1">طراحی شده برای حرفه‌ای‌ها و طراحان.</p>
+          <div class="absolute bottom-0 w-full h-[70%] flex justify-center items-end pb-4">
+            <img alt="لوازم جانبی مک" 
+                 class="w-[82%] max-w-md h-auto object-contain transition-transform duration-500 group-hover:scale-105 drop-shadow-lg" 
+                 src="https://lh3.googleusercontent.com/aida-public/AB6AXuBhK05p9K5Wb1NLu4BfwN0EFHm2Ujp9pKXKXj0QpbH9ZSDifr5WC8DXA5a1KOPg0MU-aTsPr8FjtwvokebE67-3srEjZN4WLRqKXQbOZtfKH9tCtoiWT8U3vuvqGBNlVKv7FHqGfXkPTvl6YEW87en4fYcCyfHcfhTS6-NG4062WBZkBuB3ULXUwE5Fyaew-8Buk7YlgjWuO2-LKPGrFwuNOLg_KSayajDaAguNbbc0xfK4O6C89Xev" />
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer (Shared Component) -->
+  <footer class="bg-[#f5f5f7] w-full px-container-padding py-section-gap-md border-t border-outline-variant/60 flex flex-col items-center gap-4 text-center mt-auto">
+    <div class="text-[24px] font-extrabold text-primary mb-2">
+      سامی و تک
+    </div>
+    <nav class="flex flex-wrap justify-center gap-6 mb-4 max-w-2xl">
+      <a class="text-primary font-bold text-label-sm hover:text-secondary transition-colors" href="index.html">خانه</a>
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="products.html">محصولات</a>
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="about.html">درباره ما</a>
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="contact.html">تماس با ما</a>
+      <a class="text-on-surface-variant text-label-sm hover:text-secondary transition-colors" href="https://t.me/samiotechstorebot" target="_blank">پشتیبانی تلگرام</a>
+    </nav>
+    <div class="text-on-surface-variant/80 text-sm">
+      © سامی و تک. تمامی حقوق محفوظ است.
+    </div>
+  </footer>
+
+  <script src="assets/main.js"></script>
+</body>
+</html>
